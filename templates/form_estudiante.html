@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card mt-4 shadow">
+    <div class="card-header bg-dark text-white">
+        <h2 class="mb-0">{{ estudiante.id if estudiante else 'Nuevo' }} Estudiante</h2>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+            <!-- Nombre -->
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="nombre" name="nombre"
+                       value="{{ estudiante.nombre if estudiante else '' }}" required>
+            </div>
+
+            <!-- Apellido -->
+            <div class="mb-3">
+                <label for="apellido" class="form-label">Apellido</label>
+                <input type="text" class="form-control" id="apellido" name="apellido"
+                       value="{{ estudiante.apellido if estudiante else '' }}" required>
+            </div>
+
+            <!-- Fecha de Nacimiento -->
+            <div class="mb-3">
+                <label for="fecha_nacimiento" class="form-label">Fecha de Nacimiento</label>
+                <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento"
+                       value="{{ estudiante.fecha_nacimiento if estudiante else '' }}" required>
+            </div>
+
+            <!-- Botón Guardar -->
+            <button class="btn btn-primary" type="submit">Guardar</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

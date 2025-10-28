@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card mt-4 shadow">
+    <div class="card-header bg-dark text-white">
+        <h2 class="mb-0">{{ inscripcion.id if inscripcion else 'Nueva' }} Inscripción</h2>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+
+            <!-- Fecha -->
+            <div class="mb-3">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input type="date" class="form-control" id="fecha" name="fecha"
+                    value="{{ inscripcion.fecha if inscripcion else '' }}" required>
+            </div>
+            <!-- Estudiante -->
+            <div class="mb-3">
+                <label for="estudiante_id" class="form-label">Estudiante</label>
+                <select class="form-select" id="estudiante_id" name="estudiante_id" required>
+                    <option value="">-- Selecciona un estudiante --</option>
+                    {% for e in estudiantes %}
+                    <option value="{{ e.id }}" {% if inscripcion and inscripcion.estudiante_id==e.id %} selected {%
+                        endif %}>
+                        {{ e.nombre }} {{ e.apellido }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Curso -->
+            <div class="mb-3">
+                <label for="curso_id" class="form-label">Curso</label>
+                <select class="form-select" id="curso_id" name="curso_id" required>
+                    <option value="">-- Selecciona un curso --</option>
+                    {% for c in cursos %}
+                    <option value="{{ c.id }}" {% if inscripcion and inscripcion.curso_id==c.id %} selected {% endif %}>
+                        {{ c.descripcion }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+
+
+            <!-- Botón Guardar -->
+            <button class="btn btn-primary" type="submit">Guardar</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

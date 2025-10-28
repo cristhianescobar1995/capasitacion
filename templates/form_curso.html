@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card mt-4 shadow">
+    <div class="card-header bg-dark text-white">
+        <h2 class="mb-0">{{ curso.id if curso else 'Nuevo' }} Curso</h2>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+            <!-- Descripción -->
+            <div class="mb-3">
+                <label for="descripcion" class="form-label">Descripción</label>
+                <input type="text" class="form-control" id="descripcion" name="descripcion"
+                       value="{{ curso.descripcion if curso else '' }}" required>
+            </div>
+
+            
+            <div class="mb-3">
+                <label for="horas" class="form-label">Horas</label>
+                <input type="number" class="form-control" id="horas" name="horas"
+                       value="{{ curso.horas if curso else '' }}" required>
+            </div>
+
+            
+            <button class="btn btn-primary" type="submit">Guardar</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
